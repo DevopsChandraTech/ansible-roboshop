@@ -15,25 +15,25 @@
   tasks:
   - name: create ec2 instance
     amazon.aws.ec2_instance:
-      name: "{{ item }}"
+    - name: "{{ item }}"
       instance_type: "{{ instance_type }}"
       security_group: "{{ sg_id }}"
       image_id: "{{ ami_id }}"
       tags:
         Name: "{{ item }}"
-      loop: "{{ instances }}"
-      register: ec2_output
+    loop: "{{ instances }}"
+    register: ec2_output
 
-    name: print ec2_output
+  - name: print ec2_output
     ansible.builtin.debug:
       msg: "{{ ec2_output }}"
 
-    name: getting private_ip
+  - name: getting private_ip
     ansible.builtin.debug:
       msg: "{{ item.instances[0].private_ip_address }}"
     loop: "{{ ec2_output.results }}"
 
-    name: publice_ip
+  - name: publice_ip
     ansible.builtin.debug:
       msg: "{{ item.instances[0].publice_ip_address }}"
     loop: "{{ ec2_output.results }}"
