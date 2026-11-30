@@ -23,9 +23,9 @@
     loop: "{{ instances }}"
     register: ec2_output
   
-  - name: print ec2-output
-    ansible.builtin.debug:
-      msg: "{{ ec2_output }}"
+  # - name: print ec2-output
+  #   ansible.builtin.debug:
+  #     msg: "{{ ec2_output }}"
 
   - name: print_private_ip_address
     ansible.builtin.debug:
