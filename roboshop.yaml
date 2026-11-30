@@ -21,7 +21,8 @@
       tags:
         Name: "{{ item }}"
     loop: "{{ instances }}"
+    register: ec2-output
   
-  # - name: print ec2-output
-  #   ansible.builtin.debug:
-  #     msg: "{{ ec2-output }}"
+  - name: print ec2-output
+    ansible.builtin.debug:
+      msg: "{{ ec2-output }}"
