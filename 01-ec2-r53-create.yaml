@@ -60,6 +60,6 @@
       ttl: 1
       overwrite: true
     loop: "{{ ec2_output.results }}"
-    when: instances == "frontend"
+    when: item.item == "frontend"
 
 
