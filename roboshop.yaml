@@ -22,7 +22,7 @@
       tags:
         instances: "{{ item }}"
     loop: "{{ instances }}"
-    register: "{{ ec2_output }}"
+    register: ec2_output
 
   - name: print ec2_output
     ansible.builtin.debug:
@@ -42,10 +42,10 @@
     amazon.aws.route53:
       state: present
       zone: "{{ domain_name }}"
-      record: "{{ item.item }}"
-      value: "{{ item.instances[0].private_ip_address }}.{{ domain_name }}" # mongodb.techaws.shop
+      record: "{{ item.item }}.{{ domain_name }}" # mongodb.techaws.shop
+      value: "{{ item.instances[0].private_ip_address }}" 
       type: A
       ttl: 1
       overwrite: true
-      
+
 
