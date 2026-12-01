@@ -22,6 +22,6 @@
     loop: "{{ instances }}"
     register: remove_instance
 
-  - name: print-remove-instance
-    ansible.builtin.debug:
-      msg: "successfully removed: {{ remove_instance.item }}"
+  # - name: print-remove-instance
+  #   ansible.builtin.debug:
+  #     msg: "successfully removed: {{ remove_instance.item }}"
