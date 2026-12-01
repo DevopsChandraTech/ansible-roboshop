@@ -9,6 +9,7 @@
     instance_type: t3.micro
     instances:
     - mongodb
+    - frontend
     # - redis
     # - mysql
     # - rabbitmq
@@ -24,19 +25,19 @@
     loop: "{{ instances }}"
     register: ec2_output
 
-  - name: print ec2_output
-    ansible.builtin.debug:
-      msg: "{{ ec2_output }}"
+  # - name: print ec2_output
+  #   ansible.builtin.debug:
+  #     msg: "{{ ec2_output }}"
 
-  - name: print_private_ip
-    ansible.builtin.debug:
-      msg: "{{ item.instances[0].private_ip_address }}"
-    loop: "{{ ec2_output.results }}"
+  # - name: print_private_ip
+  #   ansible.builtin.debug:
+  #     msg: "{{ item.instances[0].private_ip_address }}"
+  #   loop: "{{ ec2_output.results }}"
 
-  - name: public_ip
-    ansible.builtin.debug:
-      msg:  "{{ item.instances[0].public_ip_address }}"
-    loop: "{{ ec2_output.results }}"
+  # - name: public_ip
+  #   ansible.builtin.debug:
+  #     msg:  "{{ item.instances[0].public_ip_address }}"
+  #   loop: "{{ ec2_output.results }}"
 
   - name: create and update r53 records
     amazon.aws.route53:
@@ -48,5 +49,17 @@
       ttl: 1
       overwrite: true
     loop: "{{ ec2_output.results }}"
+
+  - name: update public_ip instance is frontend
+    amazon.aws.route53:
+      state: present
+      zone: "{{ domain_name }}"
+      record: "{{ domain_name }}" # mongodb.techaws.shop
+      value: "{{ item.instances[0].public_ip_address }}" 
+      type: A
+      ttl: 1
+      overwrite: true
+    loop: "{{ ec2_output.results }}"
+    when: "{{ instances == frontend }}"
 
 
