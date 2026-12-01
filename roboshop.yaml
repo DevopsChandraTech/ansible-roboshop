@@ -35,7 +35,7 @@
 
   - name: public_ip
     ansible.builtin.debug:
-      msg:  "{{ item.instances[0].public_ip }}"
+      msg:  "{{ item.instances[0].public_ip_address }}"
     loop: "{{ ec2_output.results }}"
 
   - name: create and update r53 records
