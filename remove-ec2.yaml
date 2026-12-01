@@ -24,4 +24,4 @@
 
   - name: print-remove-instance
     ansible.builtin.debug:
-      msg: "successfully removed: {{ item }}"
+      msg: "successfully removed: {{ remove_instance.item }}"
