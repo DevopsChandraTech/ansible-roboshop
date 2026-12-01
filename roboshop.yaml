@@ -1,43 +1,51 @@
-- name: create ec2 instance and update r53 records
+- name: create ec2 instance and r53 records
   hosts: local
   connection: local
   vars:
     ami_id: ami-0055977a6e828a4f4
     sg_id: sg-0f5bdd34affdd5ed7
-    instance_type: t3.micro
-    domain_name: "techaws.shop"
     zone_id: "Z08676551V7I14XTWRNXA"
+    domain_name: "techaws.shop"
+    instance_type: t3.micro
     instances:
     - mongodb
-    # - redis
-    # - mysql
-    # - rabbitmq
+    - redis
+    - mysql
+    - rabbitmq
   tasks:
-  - name: create ec2 instance
+  - name: create ec2-instance
     amazon.aws.ec2_instance:
       name: "{{ item }}"
-      instance_type: "{{ instance_type }}"
       security_group: "{{ sg_id }}"
+      instance_type: "{{ instance_type }}"
       image_id: "{{ ami_id }}"
       tags:
-        Name: "{{ item }}"
+        instances: "{{ item }}"
     loop: "{{ instances }}"
-    register: ec2_output
+    register: "{{ ec2_output }}"
 
   - name: print ec2_output
     ansible.builtin.debug:
       msg: "{{ ec2_output }}"
 
-  - name: getting private_ip
+  - name: print_private_ip
     ansible.builtin.debug:
       msg: "{{ item.instances[0].private_ip_address }}"
     loop: "{{ ec2_output.results }}"
 
   - name: public_ip
     ansible.builtin.debug:
-      msg: "{{ item.instances[0].public_ip_address }}"
+      msg:  "{{ item.instances[0].public_ip }}"
     loop: "{{ ec2_output.results }}"
 
+  - name: create and update r53 records
+    amazon.aws.route53:
+      state: present
+      zone: "{{ domain_name }}"
+      record: "{{ item.item }}"
+      value: "{{ item.instances[0].private_ip_address }}.{{ domain_name }}" # mongodb.techaws.shop
+      type: A
+      ttl: 1
+      overwrite: true
+      
 
-
-    
