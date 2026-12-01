@@ -1,0 +1,26 @@
+- name: terminate ec2_instance
+  hosts: local
+  connection: local
+  vars:
+    ami_id: ami-0055977a6e828a4f4
+    sg_id: sg-0f5bdd34affdd5ed7
+    zone_id: "Z08676551V7I14XTWRNXA"
+    domain_name: "techaws.shop"
+    instance_type: t3.micro
+    instances:
+    - mongodb
+    - redis
+    - mysql
+    - rabbitmq
+  tasks:
+  - name: remove ec2-instances
+    amazon.aws.ec2_instance:
+    state: absent
+    filters:
+      instance-state-name: running
+    loop: "{{ instances }}"
+    register: remove_instance
+
+  - name: print-remove-instance
+    ansible.builtin.debug:
+      msg: "successfully removed: {{ item }}"
