@@ -13,6 +13,8 @@
     - mysql
     - rabbitmq
     - frontend
+    - catalogue
+    - ansible
   tasks:
   - name: remove ec2-instances
     amazon.aws.ec2_instance:
