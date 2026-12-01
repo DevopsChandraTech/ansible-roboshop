@@ -47,5 +47,6 @@
       type: A
       ttl: 1
       overwrite: true
+    loop: "{{ ec2_output.results }}"
 
 
