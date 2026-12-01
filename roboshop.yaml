@@ -15,6 +15,9 @@
   tasks:
   - name: create ec2-instance
     amazon.aws.ec2_instance:
+    state: absent
+    filters:
+      instance-state-name: running
       name: "{{ item }}"
       security_group: "{{ sg_id }}"
       instance_type: "{{ instance_type }}"
