@@ -17,8 +17,8 @@
   - name: remove ec2-instances
     amazon.aws.ec2_instance:
       state: absent
-      # filters:
-      #   instance-state-name: running
+      filters:
+        instance-state-name: running
     loop: "{{ instances }}"
     register: remove_instance
 
