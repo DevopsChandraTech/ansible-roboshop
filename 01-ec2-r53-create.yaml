@@ -7,9 +7,10 @@
     zone_id: "Z08676551V7I14XTWRNXA"
     domain_name: "techaws.shop"
     instance_type: t3.micro
+    # we will pass variable throuh command line using -e
+    # ansible-playbook -i inventory.ini 01-ec2-r53-create.yaml -e "instances=['mongodb']"
     # instances:
     # - mongodb
-    # - frontend
     # - redis
     # - mysql
     # - rabbitmq
