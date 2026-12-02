@@ -8,8 +8,8 @@
     domain_name: "techaws.shop"
     instance_type: t3.micro
     instances:
-    - mongodb
-    - frontend
+    # - mongodb
+    # - frontend
     # - redis
     # - mysql
     # - rabbitmq
