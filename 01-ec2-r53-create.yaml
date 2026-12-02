@@ -7,7 +7,7 @@
     zone_id: "Z08676551V7I14XTWRNXA"
     domain_name: "techaws.shop"
     instance_type: t3.micro
-    instances:
+    # instances:
     # - mongodb
     # - frontend
     # - redis
