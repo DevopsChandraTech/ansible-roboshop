@@ -10,8 +10,8 @@
 
   - name: install nodejs app
     ansible.builtin.package:
-      - name: nodejs
-        state: present
+      name: nodejs
+      state: present
 
   - name: Create system user
     ansible.builtin.user:
