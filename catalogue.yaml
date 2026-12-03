@@ -72,7 +72,7 @@
       state: present
 
   - name: evalualte mongodb products
-    ansible.builtin.command: mongosh mongodb.devaws.shop --quiet --eval "db.getMongo().getDBNames().indexOf('catalogue')"
+    ansible.builtin.command: mongosh mongodb.techaws.shop --quiet --eval "db.getMongo().getDBNames().indexOf('catalogue')"
     register: product_output
 
   - name: print product_output
