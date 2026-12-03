@@ -15,11 +15,11 @@
   
   - name: create system user
     ansible.builtin.user:
-    name: roboshop
-    comment: creating system user
-    shell: /sbin/nologin
-    home: /app
-    system: true
+      name: roboshop
+      comment: creating system user
+      shell: /sbin/nologin
+      home: /app
+      system: true
 
   - name: remove app directory
     ansible.builtin.file:
@@ -33,8 +33,8 @@
 
   - name: remove cart zip code
     ansible.builtin.file:
-    name: /tmp/cart.zip
-    state: absent
+      name: /tmp/cart.zip
+      state: absent
 
   - name: download code
     ansible.builtin.get_url:
