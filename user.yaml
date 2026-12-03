@@ -1,0 +1,69 @@
+- name: setup user server
+  hosts: user
+  become: true
+  tasks:
+  - name: disable nodejs
+    ansible.builtin.command: dnf module disable nodejs -yes
+
+  - name: enable nodejs
+    ansible.builtin.command: dnf module enable nodejs:20 -y
+
+  - name: install nodejs
+    ansible.builtin.package: 
+      name: nodejs
+      state: present
+  
+  - name: create system user
+    ansible.builtin.user:
+      name: roboshop
+      system: yes
+      shell: /sbin/nologin
+      home: /app
+      comment: creating system user
+      state: present
+
+  - name: remove app directory
+    ansible.builtin.file:
+      path: /app
+      state: absent
+
+  - name: create directory
+    ansible.builtin.file:
+      path: /app
+      state: directory
+  
+  - name: remove cart code
+    ansible.builtin.file:
+      path: /tmp/user.zip
+      state: absent
+  
+  - name: download code
+    ansible.builtin.get_url:
+      url: https://roboshop-artifacts.s3.amazonaws.com/user-v3.zip
+      dest: /tmp/user.zip
+
+  - name: change directory
+    ansible.builtin.command: cd /app
+
+  - name: unzip code
+    ansible.builtin.unarchive:
+      src: /tmp/user.zip
+      dest: /app
+  
+  - name: install nodejs dependencies
+    community.general.npm:
+      name: npm
+      path: /app
+
+  - name: copy systemd service
+    ansible.builtin.copy:
+      src: user.service
+      dest: /etc/systemd/system/user.service
+
+  - name: create systemd service
+    ansible.builtin.systemd_service:
+      name: user
+      state: started
+      enabled: yes
+      daemon-reload: true
+

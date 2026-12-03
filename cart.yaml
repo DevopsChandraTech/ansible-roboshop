@@ -1,0 +1,68 @@
+- name: setup cart service
+  hosts: cart
+  become: yes
+  tasks:
+  - name: disable nodejs
+    ansible.builtin.command: dnf module disable nodejs -y
+
+  - name: enable nodejs
+    ansible.builtin.command: dnf module enable nodejs:20 -y
+  
+  - name: install nodejs
+    ansible.builtin.package:
+      name: nodejs
+      state: present
+  
+  - name: create system user
+    ansible.builtin.user:
+    name: roboshop
+    comment: creating system user
+    shell: /sbin/nologin
+    home: /app
+    system: true
+
+  - name: remove app directory
+    ansible.builtin.file:
+      name: /app
+      state: absent
+
+  - name: create app directory
+    ansible.builtin.file:
+    path: /app
+    state: directory
+
+  - name: remove cart zip code
+    ansible.builtin.file:
+    name: /tmp/cart.zip
+    state: absent
+
+  - name: download code
+    ansible.builtin.get_url:
+      url: https://roboshop-artifacts.s3.amazonaws.com/cart-v3.zip
+      dest: /tmp/cart.zip
+
+  - name: unzip code
+    ansible.builtin.unarchive:
+      src: /tmp/cart.zip
+      dest: /app
+      remote_src: yes
+
+  - name: install dependencies
+    community.general.npm:
+      name: npm
+      path: /app
+
+  - name: copy service 
+    ansible.builtin.copy:
+      src: cart.service
+      dest: /etc/systemd/system/cart.service
+
+  - name: start cart service
+    ansible.builtin.systemd_service:
+      state: started
+      name: cart
+      enabled: true
+      daemon-reload: true
+  
+
+  

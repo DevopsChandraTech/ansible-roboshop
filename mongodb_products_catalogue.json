@@ -1,0 +1,22 @@
+{
+        "changed": true,
+        "cmd": [
+            "mongosh",
+            "mongodb.techaws.shop",
+            "--quiet",
+            "--eval",
+            "db.getMongo().getDBNames().indexOf('catalogue')"
+        ],
+        "delta": "0:00:01.297928",
+        "end": "2026-12-03 09:41:51.896558",
+        "failed": false,
+        "msg": "",
+        "rc": 0,
+        "start": "2026-12-03 09:41:50.598630",
+        "stderr": "",
+        "stderr_lines": [],
+        "stdout": "-1",
+        "stdout_lines": [
+            "-1"
+        ]
+    }
