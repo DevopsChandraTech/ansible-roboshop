@@ -69,7 +69,7 @@
   - name: install mongodb client
     ansible.builtin.package:
       name: mongodb-mongosh
-      state: started
+      state: present
 
   - name: evalualte mongodb products
     ansible.builtin.command: mongosh mongodb.devaws.shop --quiet --eval "db.getMongo().getDBNames().indexOf('catalogue')"
