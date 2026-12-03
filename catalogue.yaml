@@ -81,7 +81,7 @@
 
   - name: load master products
     ansible.builtin.shell: mongosh --host mongodb.techaws.shop </app/db/master-data.js
-    when: product_output.stdout | < int 0 # ansible consider product output value -1 as a string but we compare the interger value 
+    when: product_output.stdout | int < 0 # ansible consider product output value -1 as a string but we compare the interger value 
     # so we convert string into output using int 
   
   - name: Make sure a service unit is running
