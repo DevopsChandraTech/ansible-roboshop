@@ -1,0 +1,98 @@
+- name: catalogue server setup
+  hosts: catalogue
+  become: yes
+  tasks:
+  - name: disable nodejs default app
+    ansible.builtin.command: dnf module disable nodejs -y
+
+  - name: enable nodejs 20 app
+    ansible.builtin.command: dnf module enable nodejs:20 -y
+
+  - name: install nodejs app
+    ansible.builtin.package:
+      - name: nodejs
+        state: present
+
+  - name: Create system user
+    ansible.builtin.user:
+      name: roboshop
+      system: true
+      shell: /sbin/nologin
+      home: /app
+      create_home: true
+      comment: "roboshop system user"
+
+  - name: remove directory
+    ansible.builtin.file:
+      path: /app
+      state: absent   
+  
+  - name: create directory
+    ansible.builtin.file:
+      path: /app
+      state: directory
+
+  - name: remove catalogue directory
+    ansible.builtin.file:
+      path: /tmp/catalogue.zip
+      state: absent
+  
+  - name: Download catalogue code
+    ansible.builtin.get_url:
+      url: https://roboshop-artifacts.s3.amazonaws.com/catalogue-v3.zip
+      dest: /tmp/catalogue.zip
+
+  - name: Change the working directory to /app
+    ansible.builtin.shell:
+    args:
+      chdir: /app
+  
+  - name: Unarchive a file that is already on the remote machine
+    ansible.builtin.unarchive:
+      src: /tmp/catalogue.zip
+      dest: /app
+      remote_src: yes # catalogue products already loaded into the catalogue server
+  
+  - name: Install npm dependencies
+    community.general.npm:
+      path: /app
+      state: present   
+
+  - name: Copy file with owner and permissions
+    ansible.builtin.copy:
+      src: catalogue.service
+      dest: /etc/systemd/system/catalogue.service
+
+  - name: copy mongorepo
+    ansible.builtin.copy:
+      src: mongo.repo
+      dest: /etc/yum.repos.d/mongo.repo
+
+  - name: install mongodb client
+    ansible.builtin.package:
+      name: mongodb-mongosh
+      state: started
+
+  - name: evalualte mongodb products
+    ansible.builtin.command: mongosh mongodb.devaws.shop --quiet --eval "db.getMongo().getDBNames().indexOf('catalogue')"
+    register: product_output
+
+  - name: print product_output
+    ansible.built.debug:
+      msg: "{{ product_output }}"
+
+  # - name: load catalogue products
+  #   ansible.builtin.shell: mongosh --host mongodb.techaws.shop </app/db/master-data.js
+  #   when: 
+
+  
+  # - name: Make sure a service unit is running
+  #   ansible.builtin.systemd_service:
+  #     name: catalogue
+  #     state: started
+  #     enabled: yes
+  #     daemon-reload: true
+
+    
+
+
