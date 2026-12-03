@@ -78,7 +78,7 @@
     register: product_output
 
   - name: print product_output
-    ansible.built.debug:
+    ansible.builtin.debug:
       msg: "{{ product_output }}"
 
   # - name: load catalogue products
