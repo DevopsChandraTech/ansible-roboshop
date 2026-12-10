@@ -4,11 +4,11 @@
   tasks:
   - name: install maven
     ansible.builtin.dnf: 
-    name: "{{ item }}"
-    state: present
-    loop:
-    - maven
-    - mysql
+      name: "{{ item }}"
+      state: present
+      loop:
+      - maven
+      - mysql
 
   - name: create system user
     ansible.builtin.user:
