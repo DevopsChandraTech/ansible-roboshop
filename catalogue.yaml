@@ -56,7 +56,7 @@
       path: /app
       state: present   
 
-  - name: Copy file with owner and permissions
+  - name: Copy systemd service
     ansible.builtin.copy:
       src: catalogue.service
       dest: /etc/systemd/system/catalogue.service

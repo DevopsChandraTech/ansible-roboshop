@@ -1,0 +1,55 @@
+- name: configure frontend 
+  hosts: frontend
+  become: yes
+  tasks:
+  - name: disable default nginx
+    ansible.builtin.command: dnf module disable nginx -y
+
+  - name: enable nginx:1.24
+    ansible.builtin.command: dnf module enable nginx:1.24 -y
+
+  - name: install nginx service
+    ansible.builtiin.dnf: dnf install nginx -y
+
+  - name: start nginx service
+    ansible.builtin.service:
+      name: nginx
+      state: started
+      enabled: true
+
+  - name: remove default html directory
+    ansible.builtin.file:
+      name: /usr/share/nginx/html
+      state: absent
+
+  - name: remove frontend directory
+    ansible.builtin.file:
+      name: /tmp/frontend.zip
+      state: absent
+
+  - name: download code
+    ansible.builtin.get_url:
+      url: https://roboshop-artifacts.s3.amazonaws.com/frontend-v3.zip
+      dest: /tmp/frontend.zip 
+
+  - name: create default html directory
+    ansible.builtin.file:
+      name: /usr/share/nginx/html
+      state: present
+
+  - name: unzip frontend code
+    ansible.builtiin.command: unzip /tmp/frontend.zip
+    args:
+      chdir: /usr/share/nginx/html
+
+  - name: copy config content
+    ansible.builtin.copy:
+    src: nginx.conf
+    dest: /etc/nginx/nginx.conf
+
+  - name: start nginx service
+    ansible.builtin.service:
+      name: nginx
+      state: started
+      enabled: true
+

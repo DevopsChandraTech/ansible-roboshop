@@ -1,0 +1,101 @@
+- name: setup shipping server
+  hosts: shipping
+  become: true
+  tasks:
+  - name: install maven
+    ansible.builtin.dnf: 
+    name: "{{ item }}"
+    state: present
+    loop:
+    - maven
+    - mysql
+
+  - name: create system user
+    ansible.builtin.user:
+      name: roboshop
+      comment: creating system user
+      home: /app
+      shell: /sbin/nologin
+      state: present
+  
+  - name: remove existing app directory
+    ansible.builtin.file:
+      name: /app
+      state: absent
+
+  - name: create app directory
+    ansible.builtin.file:
+      name: /app
+      state: present
+
+  - name: remove default code
+    ansible.builtin.file:
+      name: /tmp/shipping.zip
+      state: absent
+  
+  - name: download code
+    ansible.builtin.get_url:
+      url: https://roboshop-artifacts.s3.amazonaws.com/shipping-v3.zip
+      dest: /tmp/shipping.zip
+
+  - name: unzip into app directory
+    ansible.builtin.unarchive:
+      src: /tmp/shipping.zip
+      dest: /app
+
+  - name: install dependencies # first goto app directory and install dependencies
+    ansible.builtin.command: mvn clean package
+    args:
+      chdir: /app
+  
+  # - name: change directory to app directory
+  #   ansible.builtin.command: cd /app
+
+  # - name: install maven clean package
+  #   ansible.builtin.command: mvn clean package
+
+  - name: rename file
+    ansible.builtin.command: mv target/shipping-1.0.jar shipping.jar 
+
+  - name: copy systemd service
+    ansible.builtin.copy:
+      src: shipping.service
+      dest: /etc/systemd/system/shipping.service
+
+  - name: start systmed service 
+    ansible.builtin.systemd.service:
+      name: shipping.service
+      state: started
+      enabled: true
+      daemon-reload: true
+
+  # - name: install mysql clinet
+  #   ansible.builitin.dnf: # we know this is running in rhel then we can directly using dnf module
+  #     name: mysql
+  #     state: present
+
+  # - name: install mysql clinet
+  #   ansible.builtin.package:
+  #     name: mysql
+  #     state: present
+
+  - name: import data into remote server
+    ansible.mysql.mysql_db:
+      name: all
+      state: import
+      login_user: root
+      login_password: RoboShop@1
+      login_host: mysql.techaws.shop
+      login_port: 3306
+      target: "{{ item }}"
+    loop:
+    - /app/db/schema.sql
+    - /app/db/app-user.sql
+    - /app/db/master-data.sql
+
+
+
+
+
+
+
