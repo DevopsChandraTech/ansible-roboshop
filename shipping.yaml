@@ -6,9 +6,9 @@
     ansible.builtin.dnf: 
       name: "{{ item }}"
       state: present
-      loop:
-      - maven
-      - mysql
+    loop:
+    - maven
+    - mysql
 
   - name: create system user
     ansible.builtin.user:
@@ -88,10 +88,10 @@
       login_host: mysql.techaws.shop
       # login_port: 3306
       target: "{{ item }}"
-      loop:
-      - /app/db/schema.sql
-      - /app/db/app-user.sql
-      - /app/db/master-data.sql
+    loop:
+    - /app/db/schema.sql
+    - /app/db/app-user.sql
+    - /app/db/master-data.sql
 
 
 
