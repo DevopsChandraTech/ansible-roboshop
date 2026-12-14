@@ -65,10 +65,10 @@
 
   - name: start systmed service 
     ansible.builtin.systemd.service:
-      name: shipping
+      name: shipping.service
       state: started
       enabled: true
-      daemon_reload: true
+      daemon-reload: true
 
   # - name: install mysql clinet
   #   ansible.builitin.dnf: # we know this is running in rhel then we can directly using dnf module
