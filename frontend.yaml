@@ -9,7 +9,7 @@
     ansible.builtin.command: dnf module enable nginx:1.24 -y
 
   - name: install nginx service
-    ansible.builtiin.dnf: dnf install nginx -y
+    ansible.builtin.dnf: dnf install nginx -y
 
   - name: start nginx service
     ansible.builtin.service:
