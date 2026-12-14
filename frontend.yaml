@@ -46,8 +46,8 @@
 
   - name: copy config content
     ansible.builtin.copy:
-    src: nginx.conf
-    dest: /etc/nginx/nginx.conf
+      src: nginx.conf
+      dest: /etc/nginx/nginx.conf
 
   - name: start nginx service
     ansible.builtin.service:
