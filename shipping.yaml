@@ -65,7 +65,7 @@
 
   - name: start systmed service 
     ansible.builtin.systemd.service:
-      name: shipping.service
+      name: shipping
       state: started
       enabled: true
       daemon_reload: true
