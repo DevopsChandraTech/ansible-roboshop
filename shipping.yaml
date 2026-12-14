@@ -56,7 +56,7 @@
   #   ansible.builtin.command: mvn clean package
 
   - name: rename file
-    ansible.builtin.command: mv /target/shipping-1.0.jar shipping.jar
+    ansible.builtin.command: mv /app/target/shipping-1.0.jar /app/shipping.jar
 
   - name: copy systemd service
     ansible.builtin.copy:
