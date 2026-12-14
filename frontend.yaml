@@ -40,7 +40,7 @@
       state: present
 
   - name: unzip frontend code
-    ansible.builtiin.command: unzip /tmp/frontend.zip
+    ansible.builtin.command: unzip /tmp/frontend.zip
     args:
       chdir: /usr/share/nginx/html
 
