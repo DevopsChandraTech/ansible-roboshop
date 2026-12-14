@@ -80,7 +80,7 @@
   #   args:
   #     chdir: /app
 
-  - name: Install bottle python package
+  - name: Install PyMySQL python package
     ansible.builtin.pip:
       name: PyMySQL
       executable: pip3.9
