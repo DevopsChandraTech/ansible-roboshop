@@ -75,10 +75,15 @@
   #     name: mysql
   #     state: present
 
-  - name: install python-mysql module
-    ansible.builitin.command: pip3.9 install PyMySQL
-    args:
-      chdir: /app
+  # - name: install python-mysql module
+  #   ansible.builitin.command: pip3.9 install PyMySQL
+  #   args:
+  #     chdir: /app
+
+  - name: Install bottle python package
+    ansible.builtin.pip:
+      name: PyMySQL
+      executable: pip3.9
 
   - name: import data into remote server
     community.mysql.mysql_db:
