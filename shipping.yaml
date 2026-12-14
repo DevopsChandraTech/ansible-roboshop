@@ -68,7 +68,7 @@
       name: shipping.service
       state: started
       enabled: true
-      daemon-reload: true
+      daemon_reload: true
 
   # - name: install mysql clinet
   #   ansible.builitin.dnf: # we know this is running in rhel then we can directly using dnf module
