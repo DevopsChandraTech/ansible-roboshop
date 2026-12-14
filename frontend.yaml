@@ -36,8 +36,8 @@
 
   - name: create default html directory
     ansible.builtin.file:
-      name: /usr/share/nginx/html
-      state: present
+      path: /usr/share/nginx/html
+      state: directory
 
   - name: unzip frontend code
     ansible.builtin.command: unzip /tmp/frontend.zip
