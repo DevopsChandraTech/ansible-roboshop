@@ -56,19 +56,14 @@
   #   ansible.builtin.command: mvn clean package
 
   - name: rename file
-    ansible.builtin.command: mv /app/target/shipping-1.0.jar /app/shipping.jar
+    ansible.builtin.command: mv target/shipping-1.0.jar /shipping.jar
+    args:
+      chdir: /app
 
   - name: copy systemd service
     ansible.builtin.copy:
       src: shipping.service
       dest: /etc/systemd/system/shipping.service
-
-  - name: start systmed service 
-    ansible.builtin.systemd.service:
-      name: shipping.service
-      state: started
-      enabled: true
-      daemon-reload: true
 
   # - name: install mysql clinet
   #   ansible.builitin.dnf: # we know this is running in rhel then we can directly using dnf module
@@ -93,6 +88,13 @@
     - /app/db/schema.sql
     - /app/db/app-user.sql
     - /app/db/master-data.sql
+
+  - name: start systmed service 
+    ansible.builtin.systemd.service:
+      name: shipping.service
+      state: started
+      enabled: true
+      daemon_reload: true
 
 
 
