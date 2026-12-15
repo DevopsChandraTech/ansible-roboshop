@@ -16,7 +16,7 @@
       name: roboshop
       comment: create system user
       host: /app
-      shell: /bin/nologin
+      shell: /sbin/nologin
       system: true
       state: present
   
