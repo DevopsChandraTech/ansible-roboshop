@@ -102,7 +102,7 @@
   - name: start systmed service 
     ansible.builtin.systemd_service:
       name: shipping
-      state: started
+      state: restarted
       enabled: true
       daemon_reload: true
 
