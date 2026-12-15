@@ -32,7 +32,7 @@
   
   - name: download code into tmp directory
     ansible.builtin.get_url:
-      src: https://roboshop-artifacts.s3.amazonaws.com/payment-v3.zip
+      url: https://roboshop-artifacts.s3.amazonaws.com/payment-v3.zip
       dest: /tmp/payment.zip
   
   - name: unzip into app directory
