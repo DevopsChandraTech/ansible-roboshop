@@ -6,10 +6,10 @@
     ansible.builtin.dnf:
       state: present
       name: "{{ item }}"
-      loop:
-      - python3
-      - gcc
-      - python3-devel
+    loop:
+    - python3
+    - gcc
+    - python3-devel
 
   - name: create system user
     ansible.builtin.user:
