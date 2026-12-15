@@ -15,7 +15,7 @@
     ansible.builtin.user:
       name: roboshop
       comment: create system user
-      host: /app
+      home: /app
       shell: /sbin/nologin
       system: true
       state: present
