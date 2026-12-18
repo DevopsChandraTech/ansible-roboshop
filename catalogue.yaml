@@ -75,9 +75,9 @@
     ansible.builtin.command: mongosh mongodb.techaws.shop --quiet --eval "db.getMongo().getDBNames().indexOf('catalogue')"
     register: product_output
 
-  - name: print product_output
-    ansible.builtin.debug:
-      msg: "{{ product_output }}"
+  # - name: print product_output
+  #   ansible.builtin.debug:
+  #     msg: "{{ product_output }}"
 
   - name: load master products
     ansible.builtin.shell: mongosh --host mongodb.techaws.shop </app/db/master-data.js
