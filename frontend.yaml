@@ -24,25 +24,30 @@
       name: /usr/share/nginx/html
       state: absent
 
-  - name: remove frontend directory
+  - name: create default html directory
     ansible.builtin.file:
-      name: /tmp/frontend.zip
-      state: absent
-
+      path: /usr/share/nginx/html
+      state: directory
+  
   - name: download code
     ansible.builtin.get_url:
       url: https://roboshop-artifacts.s3.amazonaws.com/frontend-v3.zip
       dest: /tmp/frontend.zip 
 
-  - name: create default html directory
+  - name: remove frontend directory
     ansible.builtin.file:
-      path: /usr/share/nginx/html
-      state: directory
+      name: /tmp/frontend.zip
+      state: absent
 
   - name: unzip frontend code
     ansible.builtin.command: unzip /tmp/frontend.zip
     args:
       chdir: /usr/share/nginx/html
+  
+  - name: delete default nginx config
+    ansible.builtin.file:
+      state: absent
+      path: /etc/ngix/nginx.conf
 
   - name: copy config content
     ansible.builtin.copy:
